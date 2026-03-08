@@ -144,7 +144,7 @@ export default function AdminDashboard() {
           <div className="mb-4">
             <p className="input-label mb-4">Enter 2-25 options for the new poll:</p>
             {newOptions.map((opt, i) => (
-              <div key={i} className="input-group" style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
+              <div key={i} className="input-group" style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
                 <input
                   type="text"
                   className="input-field"
@@ -161,10 +161,10 @@ export default function AdminDashboard() {
                   <button 
                     className="btn btn-outline" 
                     onClick={() => removeNewOption(i)}
-                    style={{ padding: '0.5rem', color: 'var(--danger)', borderColor: 'var(--danger)' }}
+                    style={{ padding: '0.5rem', minWidth: '42px', height: '42px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--danger)', borderColor: 'var(--danger)' }}
                     title="Remove Option"
                   >
-                    <X size={20} />
+                    <X size={18} />
                   </button>
                 )}
               </div>
