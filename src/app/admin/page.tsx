@@ -6,7 +6,7 @@ import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell 
 } from 'recharts';
 import { QRCodeSVG } from 'qrcode.react';
-import { Trash2, Settings, BarChart2, CheckCircle, Smartphone } from 'lucide-react';
+import { Trash2, Settings, BarChart2, CheckCircle, Smartphone, X } from 'lucide-react';
 
 interface Option {
   id: string;
@@ -102,6 +102,17 @@ export default function AdminDashboard() {
     await supabase.from('settings').upsert({ id: 'global', is_voting_open: !isVotingOpen });
   };
 
+  const removeNewOption = (indexToRemove: number) => {
+    if (newOptions.length <= 2) return;
+    setNewOptions(newOptions.filter((_, i) => i !== indexToRemove));
+  };
+
+  const deleteActiveOption = async (optionId: string) => {
+    if (confirm('Are you sure you want to delete this option?')) {
+      await supabase.from('options').delete().eq('id', optionId);
+    }
+  };
+
   const totalVotes = options.reduce((sum, opt) => sum + opt.votes, 0);
 
   const chartData = options.map(opt => ({
@@ -133,7 +144,7 @@ export default function AdminDashboard() {
           <div className="mb-4">
             <p className="input-label mb-4">Enter 2-25 options for the new poll:</p>
             {newOptions.map((opt, i) => (
-              <div key={i} className="input-group">
+              <div key={i} className="input-group" style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
                 <input
                   type="text"
                   className="input-field"
@@ -144,7 +155,18 @@ export default function AdminDashboard() {
                     updated[i] = e.target.value;
                     setNewOptions(updated);
                   }}
+                  style={{ flex: 1 }}
                 />
+                {newOptions.length > 2 && (
+                  <button 
+                    className="btn btn-outline" 
+                    onClick={() => removeNewOption(i)}
+                    style={{ padding: '0.5rem', color: 'var(--danger)', borderColor: 'var(--danger)' }}
+                    title="Remove Option"
+                  >
+                    <X size={20} />
+                  </button>
+                )}
               </div>
             ))}
             
@@ -224,6 +246,35 @@ export default function AdminDashboard() {
           <div className="text-center mt-4">
             <p style={{ fontSize: '1.125rem', fontWeight: 600 }}>Total Votes: {totalVotes}</p>
           </div>
+
+          {/* Manage Active Options List */}
+          {options.length > 0 && (
+            <div style={{ marginTop: '2rem' }}>
+              <div className="flex items-center gap-2 mb-4">
+                <Settings size={20} color="var(--text-muted)" />
+                <h3 style={{ fontSize: '1.25rem', color: 'var(--text-muted)' }}>Manage Active Options</h3>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                {options.map((opt) => (
+                  <div key={opt.id} style={{ 
+                    display: 'flex', justifyContent: 'space-between', alignItems: 'center', 
+                    padding: '0.75rem 1rem', background: 'var(--card-bg)', 
+                    border: '1px solid var(--card-border)', borderRadius: '8px'
+                  }}>
+                    <span style={{ fontWeight: 500 }}>{opt.name} <span style={{ color: 'var(--text-muted)', fontSize: '0.875rem' }}>({opt.votes} votes)</span></span>
+                    <button 
+                      className="btn btn-outline" 
+                      onClick={() => deleteActiveOption(opt.id)}
+                      style={{ padding: '0.4rem', border: 'none', color: 'var(--danger)' }}
+                      title="Delete Option"
+                    >
+                      <Trash2 size={18} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
 
         {/* Share Panel */}
