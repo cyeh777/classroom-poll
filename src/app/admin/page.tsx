@@ -131,7 +131,7 @@ export default function AdminDashboard() {
           </div>
           
           <div className="mb-4">
-            <p className="input-label mb-4">Enter 2-5 options for the new poll:</p>
+            <p className="input-label mb-4">Enter 2-25 options for the new poll:</p>
             {newOptions.map((opt, i) => (
               <div key={i} className="input-group">
                 <input
@@ -148,7 +148,7 @@ export default function AdminDashboard() {
               </div>
             ))}
             
-            {newOptions.length < 5 && (
+            {newOptions.length < 25 && (
               <button 
                 className="btn btn-outline w-full mb-4"
                 onClick={() => setNewOptions([...newOptions, ''])}

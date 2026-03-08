@@ -179,7 +179,7 @@ export default function StudentView() {
     <div style={{ maxWidth: '600px', width: '100%', margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
       <header style={{ textAlign: 'center', marginBottom: '3rem', marginTop: '2rem' }}>
         <h1 className="title-gradient" style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>
-          CJ's Classroom Poll
+          CT&D Classroom Poll
         </h1>
         <p style={{ color: 'var(--text-muted)', fontSize: '1.125rem' }}>
           {isVotingOpen ? 'Select an option to cast your vote.' : 'Voting is currently closed.'}
