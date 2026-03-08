@@ -228,7 +228,7 @@ export default function AdminDashboard() {
 
         {/* Share Panel */}
         <section className="glass-panel" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div className="flex items-center gap-2 w-full" style={{ marginBottom: '128px' }}>
+          <div className="flex items-center gap-2 w-full" style={{ marginBottom: '32px' }}>
             <Smartphone size={24} color="var(--success)" />
             <h2 style={{ fontSize: '1.5rem' }}>Student Access</h2>
           </div>
