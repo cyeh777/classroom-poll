@@ -81,7 +81,7 @@ export default function AdminDashboard() {
   };
 
   const handleCreatePoll = async () => {
-    const validOptions = newOptions.filter(o => o.trim() !== '');
+    const validOptions = newOptions.map((o, i) => o.trim() || `Option ${i + 1}`);
     if (validOptions.length < 2) return alert('Please provide at least 2 options.');
 
     await clearData(); // Clear old poll
@@ -228,7 +228,7 @@ export default function AdminDashboard() {
 
         {/* Share Panel */}
         <section className="glass-panel" style={{ padding: '2rem', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          <div className="flex items-center gap-2 mb-6 w-full">
+          <div className="flex items-center gap-2 w-full" style={{ marginBottom: '128px' }}>
             <Smartphone size={24} color="var(--success)" />
             <h2 style={{ fontSize: '1.5rem' }}>Student Access</h2>
           </div>
